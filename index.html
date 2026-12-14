@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltix Wholesale — Battery Distribution for Dealers Across Pakistan</title>
+<meta name="description" content="Voltix Wholesale supplies car, UPS, solar, tubular, bike and industrial batteries to 500+ dealers across Pakistan. Bulk pricing, credit accounts, fast dispatch from 3 warehouse hubs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#050d1f;--navy2:#081631;--navy3:#0b1e42;
+  --green:#22e58a;--green2:#0fbf6e;--lime:#b8ff5e;
+  --ink:#eaf2ff;--mut:#9db4d8;--line:rgba(120,180,255,.16);
+  --glass:rgba(13,32,68,.55);--radius:20px;
+  --spring:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--navy);color:var(--ink);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,.sg{font-family:'Space Grotesk',sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+::selection{background:var(--green);color:#04140b}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--green2),#0a5c38);border-radius:99px}
+
+/* ===== Magical loader ===== */
+#loader{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,rgba(34,229,138,.14),transparent 55%),#040a18;overflow:hidden}
+#loader .curtain{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(180deg,#07142e,#040a18);transition:transform .8s cubic-bezier(.76,0,.24,1)}
+#loader .curtain.l{left:0;border-right:1px solid rgba(34,229,138,.35)}
+#loader .curtain.r{right:0;border-left:1px solid rgba(34,229,138,.35)}
+#loader.open .curtain.l{transform:translateX(-102%)}
+#loader.open .curtain.r{transform:translateX(102%)}
+#loader .stage{position:relative;z-index:2;text-align:center;transition:opacity .4s,transform .4s}
+#loader.open .stage{opacity:0;transform:scale(1.07)}
+#loader .halo{position:relative;width:170px;height:170px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+#loader .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(34,229,138,.22);border-top-color:var(--green);border-right-color:rgba(184,255,94,.7);animation:spin 1.5s linear infinite;box-shadow:0 0 44px rgba(34,229,138,.16),inset 0 0 30px rgba(34,229,138,.07)}
+#loader .ring2{position:absolute;inset:15px;border-radius:50%;border:1px dashed rgba(34,229,138,.35);animation:spinr 7s linear infinite}
+#loader .orb{position:absolute;inset:0;animation:spin 2.6s linear infinite}
+#loader .orb i{position:absolute;top:-4px;left:50%;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:radial-gradient(circle,#eafff2,var(--green));box-shadow:0 0 16px 5px rgba(34,229,138,.75)}
+#loader .orb.b{animation-duration:4.2s;animation-direction:reverse}
+#loader .orb.b i{top:auto;bottom:-3px;width:6px;height:6px}
+#loader .bolt{width:64px;height:64px;filter:drop-shadow(0 0 22px rgba(34,229,138,.65));animation:boltin .9s var(--spring) both}
+@keyframes boltin{from{opacity:0;transform:scale(.6) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+#loader .brand{margin-top:20px;font-family:'Space Grotesk';font-size:19px;font-weight:700;letter-spacing:.4em;text-indent:.4em;text-transform:uppercase}
+#loader .brand span{display:inline-block;opacity:0;transform:translateY(12px);animation:letin .6s var(--spring) forwards}
+#loader .brand .g{color:var(--green)}
+@keyframes letin{to{opacity:1;transform:translateY(0)}}
+#loader .tag{margin-top:9px;font-size:11px;letter-spacing:.34em;text-indent:.34em;color:var(--mut);text-transform:uppercase;opacity:0;animation:letin .7s .75s forwards}
+#loader .bar{width:210px;height:3px;margin:24px auto 0;background:rgba(34,229,138,.16);border-radius:99px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--lime));box-shadow:0 0 12px rgba(34,229,138,.9);animation:loadbar 1.15s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes loadbar{to{width:100%}}
+#loader .spark{position:absolute;border-radius:50%;background:radial-gradient(circle,#eafff2,rgba(34,229,138,0));opacity:0;animation:spark 2s ease-in-out infinite;pointer-events:none}
+@keyframes spark{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:1;transform:translateY(-24px) scale(1.15)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+
+/* ===== Ambient background ===== */
+.bgfx{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 520px at 85% -5%,rgba(34,229,138,.13),transparent 60%),
+  radial-gradient(800px 600px at -10% 30%,rgba(30,90,220,.18),transparent 60%),
+  radial-gradient(700px 500px at 60% 110%,rgba(15,191,110,.10),transparent 60%),
+  linear-gradient(180deg,#050d1f,#040a18 60%,#050d1f)}
+.gridfx{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(120,180,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,255,.05) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:300;background:linear-gradient(90deg,var(--green2),var(--lime));box-shadow:0 0 12px rgba(34,229,138,.8)}
+
+/* ===== Navbar ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:200;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(5,13,31,.82);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.navwrap{max-width:1240px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk';font-weight:700;font-size:21px;letter-spacing:.01em}
+.logo .mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,var(--green),#0a8a52);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(34,229,138,.35)}
+.logo .mark svg{width:24px;height:24px}
+.logo small{display:block;font-family:'Inter';font-size:10px;font-weight:700;letter-spacing:.32em;color:var(--green);text-transform:uppercase;margin-top:1px}
+nav.main{margin-left:auto;display:flex;gap:30px;align-items:center}
+nav.main a{font-size:14.5px;font-weight:600;color:var(--mut);position:relative;padding:4px 0;transition:color .3s}
+nav.main a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--green);border-radius:99px;transition:width .35s var(--spring)}
+nav.main a:hover{color:#fff}nav.main a:hover::after{width:100%}
+.admin-btn{margin-left:6px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--green),#0a9e5f);color:#04140b;font-weight:800;font-size:14.5px;padding:11px 22px;border-radius:99px;box-shadow:0 10px 30px rgba(34,229,138,.35);transition:transform .3s var(--spring),box-shadow .3s}
+.admin-btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(34,229,138,.5)}
+.admin-btn svg{width:16px;height:16px}
+.burger{display:none;margin-left:auto;background:var(--glass);border:1px solid var(--line);border-radius:12px;width:46px;height:46px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:20px;height:2px;background:#fff;border-radius:99px;transition:.35s var(--spring)}
+.burger.x i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.x i:nth-child(2){opacity:0}
+.burger.x i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobilemenu{display:none;flex-direction:column;gap:4px;padding:10px 22px 22px;background:rgba(5,13,31,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.mobilemenu a{padding:13px 14px;border-radius:12px;font-weight:600;color:var(--ink)}
+.mobilemenu a:hover{background:rgba(34,229,138,.1)}
+.mobilemenu .admin-btn{justify-content:center;margin:10px 0 4px}
+.mobilemenu.open{display:flex}
+
+/* ===== Layout / shared ===== */
+.wrap{max-width:1240px;margin:auto;padding:0 22px}
+section{padding:110px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--green);border:1px solid rgba(34,229,138,.35);background:rgba(34,229,138,.07);padding:8px 16px;border-radius:99px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.35}}
+h2.title{font-size:clamp(32px,4.6vw,52px);font-weight:700;margin:22px 0 14px}
+h2.title .g{background:linear-gradient(100deg,var(--green),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:17.5px;max-width:680px}
+.center{text-align:center}.center .lead{margin:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;padding:16px 30px;border-radius:99px;transition:transform .3s var(--spring),box-shadow .3s,background .3s;cursor:pointer;border:0}
+.btn svg{width:18px;height:18px}
+.btn-green{background:linear-gradient(135deg,var(--green),#0a9e5f);color:#04140b;box-shadow:0 14px 36px rgba(34,229,138,.35)}
+.btn-green:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(34,229,138,.5)}
+.btn-ghost{background:rgba(13,32,68,.5);color:#fff;border:1px solid var(--line);backdrop-filter:blur(10px)}
+.btn-ghost:hover{transform:translateY(-3px);border-color:rgba(34,229,138,.55)}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .9s var(--spring),transform .9s var(--spring)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.1s}.reveal[data-d="2"]{transition-delay:.2s}
+.reveal[data-d="3"]{transition-delay:.3s}.reveal[data-d="4"]{transition-delay:.4s}
+.reveal[data-d="5"]{transition-delay:.5s}
+
+/* ===== Hero ===== */
+.hero{padding:168px 0 90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,6.2vw,76px);font-weight:700;margin:26px 0 20px}
+.hero h1 .g{background:linear-gradient(100deg,var(--green) 10%,var(--lime) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--mut);font-size:18.5px;max-width:560px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin:36px 0 48px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:600px}
+.hstat{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:20px 18px;backdrop-filter:blur(12px);transition:transform .35s var(--spring),border-color .35s}
+.hstat:hover{transform:translateY(-4px);border-color:rgba(34,229,138,.5)}
+.hstat b{font-family:'Space Grotesk';font-size:32px;color:#fff;display:block;line-height:1}
+.hstat b em{font-style:normal;color:var(--green)}
+.hstat span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hero-visual{position:relative;min-height:540px}
+.warehouse{position:absolute;inset:0;border-radius:28px;background:linear-gradient(165deg,rgba(20,48,102,.75),rgba(7,20,46,.9));border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.warehouse svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:11px;background:rgba(8,22,49,.85);border:1px solid rgba(34,229,138,.35);border-radius:16px;padding:12px 16px;backdrop-filter:blur(12px);box-shadow:0 18px 40px rgba(0,0,0,.45);animation:floaty 5s ease-in-out infinite}
+.chip .ic{width:38px;height:38px;border-radius:11px;background:rgba(34,229,138,.14);display:flex;align-items:center;justify-content:center;flex:none}
+.chip .ic svg{width:20px;height:20px}
+.chip b{font-size:14.5px;display:block;line-height:1.25}
+.chip span{font-size:12px;color:var(--mut)}
+.chip.c1{top:26px;left:-24px}
+.chip.c2{bottom:110px;right:-18px;animation-delay:1.4s}
+.chip.c3{bottom:26px;left:26px;animation-delay:2.6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,229,138,.6);animation:pdot 1.8s infinite}
+@keyframes pdot{70%{box-shadow:0 0 0 9px rgba(34,229,138,0)}100%{box-shadow:0 0 0 0 rgba(34,229,138,0)}}
+
+/* ===== Marquee ===== */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(10,30,70,.6),rgba(10,60,40,.45),rgba(10,30,70,.6));padding:18px 0}
+.mtrack{display:flex;width:max-content;animation:mscroll 30s linear infinite;font-family:'Space Grotesk';font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#cfe6ff;white-space:nowrap}
+.mtrack span{white-space:nowrap;padding-right:14px}
+.mtrack b{color:var(--green);font-weight:700}
+.marquee:hover .mtrack{animation-play-state:paused}
+@keyframes mscroll{to{transform:translateX(-50%)}}
+
+/* ===== Product lines ===== */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.pcard{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;backdrop-filter:blur(12px);overflow:hidden;transition:transform .4s var(--spring),border-color .4s,box-shadow .4s}
+.pcard::before{content:'';position:absolute;inset:0;background:radial-gradient(420px 220px at 50% -10%,rgba(34,229,138,.16),transparent 65%);opacity:0;transition:opacity .45s}
+.pcard:hover{transform:translateY(-8px);border-color:rgba(34,229,138,.55);box-shadow:0 28px 56px rgba(0,0,0,.45)}
+.pcard:hover::before{opacity:1}
+.pcard .pic{position:relative;width:64px;height:64px;border-radius:18px;background:linear-gradient(145deg,rgba(34,229,138,.2),rgba(34,229,138,.05));border:1px solid rgba(34,229,138,.35);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.pcard .pic svg{width:34px;height:34px}
+.pcard h3{font-size:22px;margin-bottom:8px;position:relative}
+.pcard p{color:var(--mut);font-size:15px;position:relative}
+.pcard .meta{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.tagchip{font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:99px;background:rgba(120,180,255,.1);border:1px solid var(--line);color:#cfe6ff}
+.tagchip.price{background:rgba(34,229,138,.12);border-color:rgba(34,229,138,.4);color:var(--green)}
+.pcard .stock{position:absolute;top:24px;right:24px;display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+</style>
+</head>
+<body>
+<div class="bgfx"></div><div class="gridfx"></div><div id="progress"></div>
+
+<!-- Magical loader -->
+<div id="loader" aria-hidden="true">
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <i class="spark" style="left:16%;top:30%;width:8px;height:8px;animation-delay:.1s"></i>
+  <i class="spark" style="left:83%;top:24%;width:6px;height:6px;animation-delay:.7s"></i>
+  <i class="spark" style="left:27%;top:74%;width:6px;height:6px;animation-delay:1.1s"></i>
+  <i class="spark" style="left:75%;top:70%;width:9px;height:9px;animation-delay:.4s"></i>
+  <i class="spark" style="left:11%;top:55%;width:5px;height:5px;animation-delay:1.4s"></i>
+  <i class="spark" style="left:89%;top:52%;width:7px;height:7px;animation-delay:.9s"></i>
+  <div class="stage">
+    <div class="halo">
+      <div class="ring"></div><div class="ring2"></div>
+      <div class="orb"><i></i></div><div class="orb b"><i></i></div>
+      <svg class="bolt" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L9.5 22L19 10h-6.5L13 2z" fill="url(#lg)"/><defs><linearGradient id="lg" x1="4" y1="2" x2="19" y2="22"><stop stop-color="#b8ff5e"/><stop offset="1" stop-color="#0fbf6e"/></linearGradient></defs></svg>
+    </div>
+    <div class="brand" id="loaderBrand"></div>
+    <div class="tag">Distribution, in control</div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+<script>
+(function(){
+  var name='VOLTIX WHOLESALE',el=document.getElementById('loaderBrand');
+  if(el){el.innerHTML=name.split('').map(function(ch,i){
+    var cls=i<6?' class="g"':'';
+    return '<span'+cls+' style="animation-delay:'+(0.3+i*0.04)+'s">'+(ch===' '?'&nbsp;':ch)+'</span>';
+  }).join('');}
+  var done=false;
+  function open(){if(done)return;done=true;var q=document.getElementById('loader');if(!q)return;
+    q.classList.add('open');setTimeout(function(){q.remove();},900);}
+  setTimeout(open,1350);
+  window.addEventListener('load',function(){setTimeout(open,1150);});
+  setTimeout(function(){var q=document.getElementById('loader');if(q)q.remove();},3200);
+})();
+</script>
+
+<header id="header">
+  <div class="navwrap">
+    <a class="logo" href="#home">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L9.5 22L19 10h-6.5L13 2z" fill="#04140b"/></svg></span>
+      <span>Voltix<small>Wholesale</small></span>
+    </a>
+    <nav class="main">
+      <a href="#home">Home</a>
+      <a href="#products">Product Lines</a>
+      <a href="#bulk">Bulk Orders</a>
+      <a href="#dealers">Dealers</a>
+      <a href="#network">Network</a>
+      <a href="#contact">Contact</a>
+      <a class="admin-btn" href="https://whole-sale-one.vercel.app/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Admin
+      </a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+  <div class="mobilemenu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#products">Product Lines</a>
+    <a href="#bulk">Bulk Orders</a>
+    <a href="#dealers">Dealers</a>
+    <a href="#network">Network</a>
+    <a href="#contact">Contact</a>
+    <a class="admin-btn" href="https://whole-sale-one.vercel.app/" target="_blank" rel="noopener">Admin Login</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal in">Battery Distribution · Pakistan</span>
+      <h1 class="reveal in" data-d="1">Powering the business behind <span class="g">every battery.</span></h1>
+      <p class="sub reveal in" data-d="2">Voltix Wholesale supplies car, UPS, solar, tubular, bike and industrial batteries to dealers across Pakistan — bulk pricing, credit accounts and same-week dispatch from three warehouse hubs.</p>
+      <div class="hero-ctas reveal in" data-d="3">
+        <a class="btn btn-green" href="#dealers">Become a Dealer
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#quote">Get a Bulk Quote</a>
+      </div>
+      <div class="hero-stats reveal in" data-d="4">
+        <div class="hstat"><b><span class="count" data-to="25">0</span><em>+</em></b><span>Product Lines</span></div>
+        <div class="hstat"><b><span class="count" data-to="3">0</span></b><span>Warehouse Hubs</span></div>
+        <div class="hstat"><b><span class="count" data-to="500">0</span><em>+</em></b><span>Active Dealers</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal in" data-d="2">
+      <div class="warehouse">
+        <svg class="scene" viewBox="0 0 560 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0d2450"/><stop offset="1" stop-color="#050d1f"/></linearGradient>
+            <linearGradient id="shelf" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#123064"/><stop offset="1" stop-color="#0a1f45"/></linearGradient>
+            <linearGradient id="batt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b3f7d"/><stop offset="1" stop-color="#0d2450"/></linearGradient>
+            <linearGradient id="glowline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#22e58a" stop-opacity="0"/><stop offset=".5" stop-color="#22e58a"/><stop offset="1" stop-color="#22e58a" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="560" height="540" fill="url(#floor)"/>
+          <circle cx="470" cy="80" r="150" fill="#22e58a" opacity=".07"/>
+          <circle cx="70" cy="470" r="130" fill="#1e5adc" opacity=".12"/>
+          <!-- roof trusses -->
+          <g stroke="#2a4d8f" stroke-width="3" opacity=".7">
+            <path d="M40 120 L280 46 L520 120" fill="none"/>
+            <path d="M110 98 L280 46 L450 98" fill="none" opacity=".6"/>
+            <path d="M280 46 V120 M180 74 V120 M380 74 V120" opacity=".5"/>
+          </g>
+          <!-- hanging lights -->
+          <g>
+            <line x1="150" y1="92" x2="150" y2="128" stroke="#2a4d8f" stroke-width="3"/>
+            <line x1="280" y1="72" x2="280" y2="112" stroke="#2a4d8f" stroke-width="3"/>
+            <line x1="410" y1="92" x2="410" y2="128" stroke="#2a4d8f" stroke-width="3"/>
+            <circle cx="150" cy="136" r="9" fill="#b8ff5e"/><circle cx="150" cy="136" r="26" fill="#22e58a" opacity=".18"/>
+            <circle cx="280" cy="120" r="9" fill="#b8ff5e"/><circle cx="280" cy="120" r="26" fill="#22e58a" opacity=".18"/>
+            <circle cx="410" cy="136" r="9" fill="#b8ff5e"/><circle cx="410" cy="136" r="26" fill="#22e58a" opacity=".18"/>
+          </g>
+          <!-- shelving racks -->
+          <g>
+            <rect x="56" y="196" width="448" height="10" rx="4" fill="url(#shelf)"/>
+            <rect x="56" y="292" width="448" height="10" rx="4" fill="url(#shelf)"/>
+            <rect x="56" y="388" width="448" height="10" rx="4" fill="url(#shelf)"/>
+            <rect x="56" y="196" width="10" height="270" fill="#0a1f45"/>
+            <rect x="494" y="196" width="10" height="270" fill="#0a1f45"/>
+            <rect x="275" y="196" width="10" height="270" fill="#0a1f45" opacity=".7"/>
+          </g>
+          <!-- batteries row 1 -->
+          <g>
+            <g><rect x="86" y="142" width="58" height="54" rx="7" fill="url(#batt)" stroke="#2a4d8f"/><rect x="98" y="132" width="13" height="12" rx="3" fill="#22e58a"/><rect x="120" y="132" width="13" height="12" rx="3" fill="#3a5f9e"/><path d="M118 152l-9 15h8l-3 13 12-17h-8l4-11z" fill="#b8ff5e"/></g>
+            <g><rect x="166" y="142" width="58" height="54" rx="7" fill="url(#batt)" stroke="#2a4d8f"/><rect x="178" y="132" width="13" height="12" rx="3" fill="#22e58a"/><rect x="200" y="132" width="13" height="12" rx="3" fill="#3a5f9e"/><path d="M198 152l-9 15h8l-3 13 12-17h-8l4-11z" fill="#b8ff5e"/></g>
+            <g><rect x="316" y="142" width="58" height="54" rx="7" fill="url(#batt)" stroke="#2a4d8f"/><rect x="328" y="132" width="13" height="12" rx="3" fill="#22e58a"/><rect x="350" y="132" width="13" height="12" rx="3" fill="#3a5f9e"/><path d="M348 152l-9 15h8l-3 13 12-17h-8l4-11z" fill="#b8ff5e"/></g>
+            <g><rect x="396" y="142" width="58" height="54" rx="7" fill="url(#batt)" stroke="#2a4d8f"/><rect x="408" y="132" width="13" height="12" rx="3" fill="#22e58a"/><rect x="430" y="132" width="13" height="12" rx="3" fill="#3a5f9e"/><path d="M428 152l-9 15h8l-3 13 12-17h-8l4-11z" fill="#b8ff5e"/></g>
+          </g>
+          <!-- batteries row 2 -->
+          <g opacity=".92">
+            <g><rect x="96" y="238" width="58" height="54" rx="7" fill="url(#batt)" stroke="#2a4d8f"/><rect x="108" y="228" width="13" height="12" rx="3" fill="#22e58a"/><rect x="130" y="228" width="13" height="12" rx="3" fill="#3a5f9e"/><rect x="108" y="258" width="34" height="6" rx="3" fill="#22e58a" opacity=".8"/></g>
+            <g><rect x="186" y="238" width="58" height="54" rx="7" fill="url(#batt)" stroke="#2a4d8f"/><rect x="198" y="228" width="13" height="12" rx="3" fill="#22e58a"/><rect x="220" y="228" width="13" height="12" rx="3" fill="#3a5f9e"/><rect x="198" y="258" width="34" height="6" rx="3" fill="#22e58a" opacity=".8"/></g>
+            <g><rect x="326" y="238" width="58" height="54" rx="7" fill="url(#batt)" stroke="#2a4d8f"/><rect x="338" y="228" width="13" height="12" rx="3" fill="#22e58a"/><rect x="360" y="228" width="13" height="12" rx="3" fill="#3a5f9e"/><rect x="338" y="258" width="34" height="6" rx="3" fill="#22e58a" opacity=".8"/></g>
+            <g><rect x="416" y="238" width="58" height="54" rx="7" fill="url(#batt)" stroke="#2a4d8f"/><rect x="428" y="228" width="13" height="12" rx="3" fill="#22e58a"/><rect x="450" y="228" width="13" height="12" rx="3" fill="#3a5f9e"/><rect x="428" y="258" width="34" height="6" rx="3" fill="#22e58a" opacity=".8"/></g>
+          </g>
+          <!-- pallets row 3 -->
+          <g>
+            <rect x="84" y="344" width="150" height="44" rx="6" fill="#10295a" stroke="#2a4d8f"/>
+            <rect x="84" y="344" width="150" height="12" rx="6" fill="#22e58a" opacity=".55"/>
+            <rect x="326" y="344" width="150" height="44" rx="6" fill="#10295a" stroke="#2a4d8f"/>
+            <rect x="326" y="344" width="150" height="12" rx="6" fill="#22e58a" opacity=".55"/>
+          </g>
+          <!-- floor + dispatch lane -->
+          <rect x="0" y="466" width="560" height="74" fill="#04101f"/>
+          <rect x="40" y="500" width="480" height="3" rx="2" fill="url(#glowline)"/>
+          <g fill="#22e58a" opacity=".85">
+            <path d="M150 488l14 8-14 8z"/><path d="M240 488l14 8-14 8z"/><path d="M330 488l14 8-14 8z"/><path d="M420 488l14 8-14 8z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="chip c1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg></span>
+        <span><b>Dispatch today</b><span>240 units · Lahore hub</span></span>
+      </div>
+      <div class="chip c2">
+        <span class="pulse-dot"></span>
+        <span><b>Stock live</b><span>25+ lines in warehouse</span></span>
+      </div>
+      <div class="chip c3">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+        <span><b>Credit account</b><span>Approved · 30-day terms</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="mtrack" id="mtrack"></div>
+</div>
+
+<!-- ===== PRODUCT LINES ===== -->
+<section id="products">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Product Lines</span>
+      <h2 class="title">Wholesale lines your customers <span class="g">ask for by name</span></h2>
+      <p class="lead">Every line is stocked in depth at our hubs, batch-tested before dispatch, and backed by warranty handling through Voltix — so your counter never says "out of stock".</p>
+    </div>
+    <div class="pgrid">
+      <article class="pcard reveal">
+        <span class="stock"><span class="pulse-dot"></span>In Stock</span>
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l1.6-5.2A2 2 0 0 1 7.5 9.4h9a2 2 0 0 1 1.9 1.4L20 16"/><path d="M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></svg></div>
+        <h3>Car Batteries</h3>
+        <p>Maintenance-free and conventional starting batteries from 35Ah to 100Ah for hatchbacks, sedans, SUVs and pickups — the fastest-moving line on any dealer shelf.</p>
+        <div class="meta"><span class="tagchip">MOQ 20 units</span><span class="tagchip price">PKR 11,500 – 34,000 / unit</span></div>
+      </article>
+      <article class="pcard reveal" data-d="1">
+        <span class="stock"><span class="pulse-dot"></span>In Stock</span>
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="15" height="10" rx="2"/><path d="M21 10v4M13 9l-3.2 3.4H12L10.8 15 14 11.6h-2.2L13 9z" fill="#22e58a" stroke="none"/></svg></div>
+        <h3>UPS Batteries</h3>
+        <p>Deep-cycle backup batteries from 100Ah to 230Ah built for Pakistan's load-shedding cycles, with acid-level indicators and 12-month warranty support.</p>
+        <div class="meta"><span class="tagchip">MOQ 10 units</span><span class="tagchip price">PKR 24,000 – 58,000 / unit</span></div>
+      </article>
+      <article class="pcard reveal" data-d="2">
+        <span class="stock"><span class="pulse-dot"></span>In Stock</span>
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg></div>
+        <h3>Solar Batteries</h3>
+        <p>Lithium and lead-acid storage for home and commercial solar systems, matched to popular inverter brands with full charge-cycle documentation for your installers.</p>
+        <div class="meta"><span class="tagchip">MOQ 5 units</span><span class="tagchip price">PKR 68,000 – 285,000 / unit</span></div>
+      </article>
+      <article class="pcard reveal">
+        <span class="stock"><span class="pulse-dot"></span>In Stock</span>
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M5 9h14M5 14h14M9 4v17M15 4v17"/></svg></div>
+        <h3>Tubular Batteries</h3>
+        <p>Tall tubular plates for long backup hours in homes, shops and small offices. Low water loss, long service life, and the line repeat customers trust most.</p>
+        <div class="meta"><span class="tagchip">MOQ 10 units</span><span class="tagchip price">PKR 32,000 – 72,000 / unit</span></div>
+      </article>
+      <article class="pcard reveal" data-d="1">
+        <span class="stock"><span class="pulse-dot"></span>In Stock</span>
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17L9 10h4l2.5 7M13 10l2-4h3M9 10L7.5 6H5"/></svg></div>
+        <h3>Bike Batteries</h3>
+        <p>High-turnover motorcycle batteries for 70cc to 250cc bikes, supplied in dealer cartons with display stands for counters that move volume every single day.</p>
+        <div class="meta"><span class="tagchip">MOQ 50 units</span><span class="tagchip price">PKR 3,200 – 9,500 / unit</span></div>
+      </article>
+      <article class="pcard reveal" data-d="2">
+        <span class="stock"><span class="pulse-dot"></span>In Stock</span>
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4v-4l6 4V6h6v15z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></div>
+        <h3>Industrial Batteries</h3>
+        <p>Traction and standby banks for forklifts, telecom sites, hospitals and factories — project pricing, site delivery and scheduled replacement contracts available.</p>
+        <div class="meta"><span class="tagchip">MOQ 4 units</span><span class="tagchip price">PKR 95,000 – 640,000 / unit</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== Why partner ===== */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.wcard{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;backdrop-filter:blur(12px);transition:transform .4s var(--spring),border-color .4s}
+.wcard:hover{transform:translateY(-8px);border-color:rgba(34,229,138,.55)}
+.wcard .pic{width:56px;height:56px;border-radius:16px;background:rgba(34,229,138,.12);border:1px solid rgba(34,229,138,.35);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.wcard .pic svg{width:28px;height:28px}
+.wcard h3{font-size:19px;margin-bottom:8px}
+.wcard p{color:var(--mut);font-size:14.5px}
+.wcard .num{font-family:'Space Grotesk';font-size:30px;font-weight:700;color:var(--green);display:block;margin-top:16px}
+.wcard .num small{font-size:12px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+
+/* ===== Steps ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px;position:relative}
+.steps::before{content:'';position:absolute;top:34px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,transparent,rgba(34,229,138,.45),rgba(34,229,138,.45),transparent)}
+.step{text-align:center;padding:0 8px;position:relative}
+.step .ball{width:68px;height:68px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(150deg,#123064,#081631);border:1px solid rgba(34,229,138,.5);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-size:24px;font-weight:700;color:var(--green);box-shadow:0 0 0 8px rgba(34,229,138,.06),0 16px 36px rgba(0,0,0,.45);position:relative;z-index:1;transition:transform .4s var(--spring)}
+.step:hover .ball{transform:scale(1.12) rotate(-6deg)}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{color:var(--mut);font-size:14.5px}
+
+/* ===== Dealer / credit ===== */
+.dealer-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:0;margin-top:56px;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,rgba(18,48,100,.65),rgba(7,20,46,.9));box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.dealer-copy{padding:52px 48px}
+.dealer-copy h3{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
+.dealer-copy>p{color:var(--mut);font-size:16.5px;margin-bottom:28px}
+.checks{list-style:none;display:grid;gap:14px}
+.checks li{display:flex;gap:13px;align-items:flex-start;font-size:15.5px}
+.checks .tick{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(34,229,138,.15);border:1px solid rgba(34,229,138,.5);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.checks .tick svg{width:14px;height:14px}
+.checks b{color:#fff}
+.checks span{color:var(--mut)}
+.credit-card{position:relative;padding:52px 44px;background:radial-gradient(420px 320px at 80% 0%,rgba(34,229,138,.2),transparent 65%),rgba(4,16,36,.55);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.cc{border-radius:22px;padding:28px;background:linear-gradient(140deg,#0e2c5e,#071a3a 60%,#0a3d28);border:1px solid rgba(34,229,138,.4);box-shadow:0 30px 60px rgba(0,0,0,.5);transform:rotate(-2deg);transition:transform .5s var(--spring)}
+.cc:hover{transform:rotate(0) translateY(-6px)}
+.cc .row{display:flex;justify-content:space-between;align-items:center}
+.cc .brand{font-family:'Space Grotesk';font-weight:700;letter-spacing:.14em;font-size:15px}
+.cc .brand em{font-style:normal;color:var(--green)}
+.cc .chipgold{width:44px;height:32px;border-radius:7px;background:linear-gradient(140deg,#ffe9a8,#c9a24b);margin:26px 0 18px}
+.cc .limit{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.cc .amount{font-family:'Space Grotesk';font-size:36px;font-weight:700;color:#fff}
+.cc .amount em{font-style:normal;color:var(--green);font-size:20px}
+.cc .foot{display:flex;justify-content:space-between;margin-top:22px;font-size:12.5px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.credit-note{margin-top:26px;color:var(--mut);font-size:14.5px;text-align:center}
+.credit-note b{color:var(--green)}
+
+/* ===== Network ===== */
+.net-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.hub{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;backdrop-filter:blur(12px);overflow:hidden;transition:transform .4s var(--spring),border-color .4s}
+.hub:hover{transform:translateY(-8px);border-color:rgba(34,229,138,.55)}
+.hub .pin{width:52px;height:52px;border-radius:15px;background:rgba(34,229,138,.12);border:1px solid rgba(34,229,138,.35);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.hub .pin svg{width:26px;height:26px}
+.hub h3{font-size:23px}
+.hub .role{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin:4px 0 14px}
+.hub p{color:var(--mut);font-size:14.5px}
+.hub .cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hub .cities span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(120,180,255,.09);border:1px solid var(--line);color:#cfe6ff}
+.hub .eta{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut)}
+.hub .eta b{color:#fff}
+
+/* ===== Testimonials ===== */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.tcard{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;backdrop-filter:blur(12px);transition:transform .4s var(--spring),border-color .4s;display:flex;flex-direction:column}
+.tcard:hover{transform:translateY(-8px);border-color:rgba(34,229,138,.55)}
+.stars{color:#ffc94d;letter-spacing:3px;font-size:16px;margin-bottom:16px}
+.tcard blockquote{color:#dbe9ff;font-size:16px;flex:1}
+.twho{display:flex;align-items:center;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.avatar{width:50px;height:50px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:17px;color:#04140b;background:linear-gradient(140deg,var(--lime),var(--green2))}
+.twho b{display:block;font-size:15.5px}
+.twho span{font-size:13px;color:var(--mut)}
+
+/* ===== Quote form ===== */
+.quote-panel{display:grid;grid-template-columns:.92fr 1.08fr;gap:0;margin-top:56px;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,rgba(18,48,100,.6),rgba(7,20,46,.92));box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.quote-copy{padding:52px 46px;background:radial-gradient(420px 340px at 0% 0%,rgba(34,229,138,.18),transparent 65%)}
+.quote-copy h3{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
+.quote-copy p{color:var(--mut);font-size:16px;margin-bottom:28px}
+.qpoints{list-style:none;display:grid;gap:16px}
+.qpoints li{display:flex;gap:13px;align-items:flex-start;font-size:15px;color:var(--mut)}
+.qpoints b{color:#fff}
+.qpoints .tick{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(34,229,138,.15);border:1px solid rgba(34,229,138,.5);display:flex;align-items:center;justify-content:center}
+.qpoints .tick svg{width:14px;height:14px}
+form.quote{padding:52px 46px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700;letter-spacing:.06em;color:#cfe6ff}
+.field input,.field select,.field textarea{background:rgba(4,16,36,.65);border:1px solid var(--line);border-radius:14px;padding:15px 16px;color:#fff;font-family:'Inter';font-size:15px;outline:none;transition:border-color .3s,box-shadow .3s;width:100%}
+.field textarea{resize:vertical;min-height:104px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(34,229,138,.14)}
+.field select option{background:#081631}
+form.quote .btn{grid-column:1/-1;justify-content:center}
+.form-ok{grid-column:1/-1;display:none;align-items:center;gap:14px;background:rgba(34,229,138,.12);border:1px solid rgba(34,229,138,.5);border-radius:16px;padding:18px 20px;font-size:15px}
+.form-ok.show{display:flex;animation:letin .6s var(--spring)}
+.form-ok .tick{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center}
+.form-ok .tick svg{width:20px;height:20px}
+
+/* ===== FAQ ===== */
+.faq{max-width:860px;margin:52px auto 0;display:grid;gap:14px}
+.fitem{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px);overflow:hidden;transition:border-color .35s}
+.fitem.open{border-color:rgba(34,229,138,.55)}
+.fq{width:100%;background:none;border:0;color:#fff;font-family:'Space Grotesk';font-size:17.5px;font-weight:600;text-align:left;padding:22px 26px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.fq .plus{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(34,229,138,.5);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .4s var(--spring),background .3s}
+.fitem.open .plus{transform:rotate(45deg);background:rgba(34,229,138,.15)}
+.fa{max-height:0;overflow:hidden;transition:max-height .5s var(--spring)}
+.fa p{padding:0 26px 24px;color:var(--mut);font-size:15.5px}
+
+/* ===== Contact / CTA ===== */
+.cta-band{border-radius:30px;padding:64px 48px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(140deg,#0c2c63,#071a3a 55%,#07301f);border:1px solid rgba(34,229,138,.4);box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.cta-band::before{content:'';position:absolute;inset:0;background:radial-gradient(560px 300px at 50% -20%,rgba(34,229,138,.28),transparent 65%)}
+.cta-band h2{position:relative;font-size:clamp(30px,4.4vw,50px);margin-bottom:14px}
+.cta-band p{position:relative;color:var(--mut);font-size:17px;max-width:620px;margin:0 auto 34px}
+.cta-band .row{position:relative;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.ccard{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:28px;backdrop-filter:blur(12px);text-align:center;transition:transform .4s var(--spring),border-color .4s}
+.ccard:hover{transform:translateY(-6px);border-color:rgba(34,229,138,.55)}
+.ccard .pic{width:54px;height:54px;margin:0 auto 16px;border-radius:16px;background:rgba(34,229,138,.12);border:1px solid rgba(34,229,138,.35);display:flex;align-items:center;justify-content:center}
+.ccard .pic svg{width:26px;height:26px}
+.ccard h3{font-size:17px;margin-bottom:6px}
+.ccard p{color:var(--mut);font-size:15px}
+.ccard a{color:var(--green);font-weight:700}
+
+/* ===== Footer ===== */
+footer{border-top:1px solid var(--line);background:rgba(4,10,24,.85);padding:70px 0 0;margin-top:20px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px}
+footer p.blurb{color:var(--mut);font-size:15px;margin-top:18px;max-width:340px}
+footer h4{font-family:'Space Grotesk';font-size:16px;margin-bottom:18px}
+footer ul{list-style:none;display:grid;gap:11px}
+footer ul a{color:var(--mut);font-size:14.5px;transition:color .3s,padding-left .3s}
+footer ul a:hover{color:var(--green);padding-left:5px}
+.fbottom{margin-top:54px;border-top:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:13.5px}
+.fbottom a{color:var(--green);font-weight:700}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:250;width:52px;height:52px;border-radius:50%;border:1px solid rgba(34,229,138,.5);background:rgba(8,22,49,.9);color:var(--green);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px);transition:.4s var(--spring);backdrop-filter:blur(10px)}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{background:var(--green);color:#04140b}
+
+/* ===== Responsive ===== */
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:64px}
+  .hero-visual{min-height:460px;max-width:620px}
+  .pgrid,.net-grid,.tgrid{grid-template-columns:repeat(2,1fr)}
+  .why-grid,.steps{grid-template-columns:repeat(2,1fr)}
+  .steps::before{display:none}
+  .dealer-panel,.quote-panel{grid-template-columns:1fr}
+  .credit-card{border-left:0;border-top:1px solid var(--line)}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  nav.main{display:none}
+  .burger{display:flex}
+  section{padding:76px 0}
+  .hero{padding:138px 0 70px}
+  .pgrid,.net-grid,.tgrid,.why-grid,.contact-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:38px}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:10px}
+  .hstat{padding:16px 12px}.hstat b{font-size:24px}
+  .chip.c1{left:8px}.chip.c2{right:8px}
+  .dealer-copy,.credit-card,.quote-copy,form.quote{padding:38px 26px}
+  form.quote{grid-template-columns:1fr}
+  .cta-band{padding:48px 26px}
+  .fgrid{grid-template-columns:1fr;gap:34px}
+  .hero-visual{min-height:420px}
+}
+</style>
+
+<!-- ===== WHY PARTNER ===== -->
+<section id="why">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Why Partner With Us</span>
+      <h2 class="title">Built for dealers who <span class="g">move volume</span></h2>
+      <p class="lead">Wholesale is a relationship business. We keep your shelves full, your cash flowing and your customers coming back — with systems most distributors only promise.</p>
+    </div>
+    <div class="why-grid">
+      <article class="wcard reveal">
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <h3>Credit Accounts</h3>
+        <p>Approved dealers buy now and settle on 15–30 day terms, with limits that grow as your order history grows. No cash crunch at peak season.</p>
+        <span class="num">30 <small>day terms</small></span>
+      </article>
+      <article class="wcard reveal" data-d="1">
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg></div>
+        <h3>Fast Dispatch</h3>
+        <p>Orders confirmed before 2 PM leave the hub the same day. Tracked loading, sealed cartons and delivery notes on every single shipment.</p>
+        <span class="num">24–72 <small>hour delivery</small></span>
+      </article>
+      <article class="wcard reveal" data-d="2">
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg></div>
+        <h3>Damaged-Stock Replacement</h3>
+        <p>Transit damage or a dead-on-arrival unit? Report it within 7 days and a replacement rides your next dispatch — no forms, no arguments.</p>
+        <span class="num">7 <small>day cover</small></span>
+      </article>
+      <article class="wcard reveal" data-d="3">
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M16 5.5a3.4 3.4 0 0 1 0 5.6M18.5 15.4c1.5.8 2.4 2.3 2.8 4.6"/></svg></div>
+        <h3>Salesperson Support</h3>
+        <p>A named salesperson visits your shop, plans seasonal stock with you and flags slow lines before they tie up your capital.</p>
+        <span class="num">500+ <small>dealers served</small></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BULK ORDERS / HOW IT WORKS ===== -->
+<section id="bulk">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Bulk Orders</span>
+      <h2 class="title">From quote to counter in <span class="g">four steps</span></h2>
+      <p class="lead">No chasing, no guesswork. One call or one form and your stock is reserved, invoiced and on the road.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="ball">1</div>
+        <h3>Request a Quote</h3>
+        <p>Send your lines and quantities through the form below or WhatsApp. You get dealer pricing in writing within one working day.</p>
+      </div>
+      <div class="step reveal" data-d="1">
+        <div class="ball">2</div>
+        <h3>Confirm &amp; Reserve</h3>
+        <p>Approve the quote and we reserve physical stock against your name — your units are never sold from under you.</p>
+      </div>
+      <div class="step reveal" data-d="2">
+        <div class="ball">3</div>
+        <h3>Dispatch &amp; Delivery</h3>
+        <p>Sealed, batch-coded cartons leave the nearest hub with a delivery note. Urdu and English invoices included in every load.</p>
+      </div>
+      <div class="step reveal" data-d="3">
+        <div class="ball">4</div>
+        <h3>Settle on Terms</h3>
+        <p>Pay by bank transfer, cash on delivery, or against your credit account. Statements are shared monthly, down to the rupee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEALERS / CREDIT ===== -->
+<section id="dealers">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Dealer Benefits</span>
+      <h2 class="title">A credit account that <span class="g">grows with your shop</span></h2>
+      <p class="lead">Start with a starter limit, prove your cycle, and watch it climb. Our best dealers now run seven-figure monthly limits.</p>
+    </div>
+    <div class="dealer-panel reveal">
+      <div class="dealer-copy">
+        <h3>Everything a growing dealer needs</h3>
+        <p>Joining Voltix Wholesale takes one visit and one form. From day one you get pricing, protection and a team behind your counter.</p>
+        <ul class="checks">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Dealer-only pricing</b> — tiered rates that improve at 50, 150 and 400 units a month.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Credit from day one</b> — starter limits for verified shops, reviewed every quarter.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Warranty handled for you</b> — we process claims with the brands so your customer stays happy.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Seasonal stock planning</b> — summer UPS and winter car-battery peaks planned before they hit.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Display &amp; signage support</b> — racks, stands and shop boards for high-volume counters.</span></li>
+        </ul>
+      </div>
+      <div class="credit-card">
+        <div class="cc">
+          <div class="row">
+            <span class="brand">VOLTIX <em>WHOLESALE</em></span>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L9.5 22L19 10h-6.5L13 2z" fill="#22e58a"/></svg>
+          </div>
+          <div class="chipgold"></div>
+          <div class="limit">Dealer Credit Limit</div>
+          <div class="amount"><em>PKR</em> 2,500,000</div>
+          <div class="foot"><span>30-Day Terms</span><span>Gold Dealer</span></div>
+        </div>
+        <p class="credit-note">Starter limits from <b>PKR 300,000</b> for verified shops.<br>Reviewed and raised every quarter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NETWORK ===== -->
+<section id="network">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Warehouse Network</span>
+      <h2 class="title">Three hubs. <span class="g">One promise: in stock.</span></h2>
+      <p class="lead">Regional warehousing means your order travels hundreds of kilometres, not thousands — and arrives while your customer is still waiting.</p>
+    </div>
+    <div class="net-grid">
+      <article class="hub reveal">
+        <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></div>
+        <h3>Lahore Hub</h3>
+        <div class="role">Head Office · Central Punjab</div>
+        <p>Our largest facility — full range across all 25+ lines, same-day dispatch for Lahore dealers and nightly line-haul to surrounding districts.</p>
+        <div class="cities"><span>Lahore</span><span>Gujranwala</span><span>Sialkot</span><span>Faisalabad</span><span>Kasur</span></div>
+        <div class="eta"><span>Typical delivery</span><b>24–48 hours</b></div>
+      </article>
+      <article class="hub reveal" data-d="1">
+        <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></div>
+        <h3>Karachi Hub</h3>
+        <div class="role">Sindh · Port Imports</div>
+        <p>Import receiving and southern distribution under one roof. Solar and lithium lines land here first, then move north on our own trucks.</p>
+        <div class="cities"><span>Karachi</span><span>Hyderabad</span><span>Sukkur</span><span>Larkana</span><span>Quetta</span></div>
+        <div class="eta"><span>Typical delivery</span><b>24–72 hours</b></div>
+      </article>
+      <article class="hub reveal" data-d="2">
+        <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></div>
+        <h3>Rawalpindi Hub</h3>
+        <div class="role">North · Twin Cities &amp; KPK</div>
+        <p>Serving the twin cities and the north, where winter car-battery demand and summer UPS demand both peak hard. Stocked deep, all year.</p>
+        <div class="cities"><span>Rawalpindi</span><span>Islamabad</span><span>Peshawar</span><span>Abbottabad</span><span>Mirpur</span></div>
+        <div class="eta"><span>Typical delivery</span><b>24–72 hours</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Dealer Stories</span>
+      <h2 class="title">Dealers who stopped <span class="g">worrying about stock</span></h2>
+      <p class="lead">From single-counter shops to multi-branch distributors, here is what working with Voltix Wholesale actually feels like.</p>
+    </div>
+    <div class="tgrid">
+      <article class="tcard reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Last June, UPS batteries vanished from the whole market. Voltix had my reserved stock on a truck the same evening because we planned the season in March. That one week paid my shop's rent for the year."</blockquote>
+        <div class="twho"><span class="avatar">MA</span><span><b>Muhammad Aslam</b><span>Aslam Battery House · Gujranwala</span></span></div>
+      </article>
+      <article class="tcard reveal" data-d="1">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The credit account changed everything. I started at three lakh, and eighteen months later my limit is twenty-five lakh. I order for the season, sell through, and settle — my cash never gets stuck."</blockquote>
+        <div class="twho"><span class="avatar">SK</span><span><b>Shahid Khan</b><span>Khan Autos &amp; Batteries · Peshawar</span></span></div>
+      </article>
+      <article class="tcard reveal" data-d="2">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Two cartons arrived with transit damage. I sent photos on WhatsApp and replacements came with my next dispatch, no deduction, no drama. That is why all three of my branches buy only from Voltix."</blockquote>
+        <div class="twho"><span class="avatar">FR</span><span><b>Faisal Raza</b><span>Raza Solar &amp; Battery · Hyderabad</span></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BULK QUOTE ===== -->
+<section id="quote">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Bulk Quote</span>
+      <h2 class="title">Tell us what you need. <span class="g">We price it in a day.</span></h2>
+    </div>
+    <div class="quote-panel reveal">
+      <div class="quote-copy">
+        <h3>Dealer pricing, in writing</h3>
+        <p>Share your lines and quantities and our sales team replies with a written quote — unit prices, freight and credit terms included. No obligation, no pressure calls.</p>
+        <ul class="qpoints">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Reply within 1 working day</b> from a named salesperson, not a call centre.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Freight included</b> in the quote for orders above 100 units.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><b>Price held for 7 days</b> while you decide — stock reserved on confirmation.</span></li>
+        </ul>
+      </div>
+      <form class="quote" id="quoteForm" novalidate>
+        <div class="field"><label for="qName">Your Name *</label><input id="qName" type="text" placeholder="e.g. Muhammad Aslam" required></div>
+        <div class="field"><label for="qShop">Shop / Business Name *</label><input id="qShop" type="text" placeholder="e.g. Aslam Battery House" required></div>
+        <div class="field"><label for="qPhone">WhatsApp Number *</label><input id="qPhone" type="tel" placeholder="03XX-XXXXXXX" required></div>
+        <div class="field"><label for="qCity">City *</label><input id="qCity" type="text" placeholder="e.g. Gujranwala" required></div>
+        <div class="field"><label for="qLine">Product Line</label>
+          <select id="qLine">
+            <option>Car Batteries</option><option>UPS Batteries</option><option>Solar Batteries</option>
+            <option>Tubular Batteries</option><option>Bike Batteries</option><option>Industrial Batteries</option>
+            <option>Mixed / Full Range</option>
+          </select>
+        </div>
+        <div class="field"><label for="qQty">Estimated Quantity</label>
+          <select id="qQty">
+            <option>20 – 50 units</option><option>51 – 150 units</option><option>151 – 400 units</option>
+            <option>400+ units</option><option>Monthly recurring order</option>
+          </select>
+        </div>
+        <div class="field full"><label for="qMsg">Anything we should know?</label>
+          <textarea id="qMsg" placeholder="Brands you currently stock, delivery address, credit account interest…"></textarea></div>
+        <div class="form-ok" id="formOk">
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#04140b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span><b>Request received.</b> Our sales team will WhatsApp your written quote within one working day.</span>
+        </div>
+        <button class="btn btn-green" type="submit">Request Bulk Quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="title">Questions dealers <span class="g">ask us first</span></h2>
+    </div>
+    <div class="faq">
+      <div class="fitem reveal">
+        <button class="fq">What is the minimum order to start as a dealer?<span class="plus">+</span></button>
+        <div class="fa"><p>It depends on the line: bike batteries start at 50 units, car batteries at 20, UPS and tubular at 10, solar at 5 and industrial at 4. Mixed orders are welcome — most new dealers start with a combined first load of around PKR 500,000 and scale from there.</p></div>
+      </div>
+      <div class="fitem reveal">
+        <button class="fq">How does the credit account work?<span class="plus">+</span></button>
+        <div class="fa"><p>After a short verification of your shop (trade licence or shop photos, CNIC and one market reference), you receive a starter limit from PKR 300,000 on 15–30 day terms. Limits are reviewed every quarter and rise with your payment record. Monthly statements show every invoice and payment in PKR.</p></div>
+      </div>
+      <div class="fitem reveal">
+        <button class="fq">How fast is delivery to my city?<span class="plus">+</span></button>
+        <div class="fa"><p>Orders confirmed before 2 PM dispatch the same day from the nearest hub. Lahore, Karachi and Rawalpindi dealers typically receive stock in 24–48 hours; other cities in 48–72 hours. Freight is included in your quote for orders above 100 units.</p></div>
+      </div>
+      <div class="fitem reveal">
+        <button class="fq">What if stock arrives damaged or a unit is dead on arrival?<span class="plus">+</span></button>
+        <div class="fa"><p>Send photos or a short video on WhatsApp within 7 days of delivery. Approved replacements are added to your next dispatch at no charge, and the damaged unit is collected on the same trip. Warranty claims after sale are processed by our team directly with the brands.</p></div>
+      </div>
+      <div class="fitem reveal">
+        <button class="fq">Do you supply invoices in Urdu as well as English?<span class="plus">+</span></button>
+        <div class="fa"><p>Yes. Every dispatch includes a delivery note and invoice, and our system generates both Urdu and English invoices for your records and your customers. Sales tax invoices are issued for registered businesses.</p></div>
+      </div>
+      <div class="fitem reveal">
+        <button class="fq">Can I visit a warehouse before signing up?<span class="plus">+</span></button>
+        <div class="fa"><p>Absolutely — we encourage it. Book a visit through the quote form or WhatsApp and your salesperson will walk you through the hub, the testing bench and the dispatch lane. Seeing the stock depth is usually what convinces dealers.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Your shelves could be full<br>by this weekend.</h2>
+      <p>Join 500+ dealers buying smarter with Voltix Wholesale. One quote request is all it takes to see your pricing.</p>
+      <div class="row">
+        <a class="btn btn-green" href="#quote">Request Bulk Quote</a>
+        <a class="btn btn-ghost" href="https://whole-sale-one.vercel.app/" target="_blank" rel="noopener">Open Admin Dashboard</a>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="ccard reveal">
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+        <h3>Call / WhatsApp</h3>
+        <p>Sales desk, Mon–Sat 9 AM – 8 PM<br><a href="tel:+923001234567">0300-1234567</a></p>
+      </div>
+      <div class="ccard reveal" data-d="1">
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <h3>Email</h3>
+        <p>Quotes and dealer onboarding<br><a href="mailto:sales@voltixwholesale.pk">sales@voltixwholesale.pk</a></p>
+      </div>
+      <div class="ccard reveal" data-d="2">
+        <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#22e58a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></div>
+        <h3>Head Office</h3>
+        <p>Voltix Wholesale, Industrial Estate<br>Lahore, Pakistan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#home">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L9.5 22L19 10h-6.5L13 2z" fill="#04140b"/></svg></span>
+          <span>Voltix<small>Wholesale</small></span>
+        </a>
+        <p class="blurb">Battery distribution for dealers across Pakistan — 25+ product lines, three warehouse hubs, credit accounts and dispatch you can set your watch by.</p>
+      </div>
+      <div>
+        <h4>Product Lines</h4>
+        <ul>
+          <li><a href="#products">Car Batteries</a></li>
+          <li><a href="#products">UPS Batteries</a></li>
+          <li><a href="#products">Solar Batteries</a></li>
+          <li><a href="#products">Tubular Batteries</a></li>
+          <li><a href="#products">Bike Batteries</a></li>
+          <li><a href="#products">Industrial Batteries</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>For Dealers</h4>
+        <ul>
+          <li><a href="#dealers">Become a Dealer</a></li>
+          <li><a href="#bulk">How Bulk Ordering Works</a></li>
+          <li><a href="#quote">Request a Bulk Quote</a></li>
+          <li><a href="#network">Warehouse Network</a></li>
+          <li><a href="https://whole-sale-one.vercel.app/" target="_blank" rel="noopener">Admin Login</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why">Why Partner With Us</a></li>
+          <li><a href="#testimonials">Dealer Stories</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 Voltix Wholesale. All rights reserved.</span>
+      <span>Built by <a href="https://akclnt.com" target="_blank" rel="noopener">AKCLNT</a></span>
+    </div>
+  </div>
+</footer>
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  /* Marquee content */
+  var items=['Car Batteries','UPS Batteries','Solar Batteries','Tubular Batteries','Bike Batteries','Industrial Batteries','Credit Accounts','Same-Day Dispatch','500+ Dealers'];
+  var line=items.map(function(t){return '<span>'+t+' <b>✦</b></span>';}).join('');
+  var track=document.getElementById('mtrack');
+  if(track)track.innerHTML=line+line;
+
+  /* Header + progress + toTop */
+  var header=document.getElementById('header'),prog=document.getElementById('progress'),toTop=document.getElementById('toTop');
+  function onScroll(){
+    var y=window.scrollY||0;
+    header.classList.toggle('scrolled',y>30);
+    var h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.width=(h>0?(y/h*100):0)+'%';
+    toTop.classList.toggle('show',y>700);
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* Mobile menu */
+  var burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){
+    burger.classList.toggle('x');menu.classList.toggle('open');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){burger.classList.remove('x');menu.classList.remove('open');});
+  });
+
+  /* Scroll reveal */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  /* Counters */
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;cio.unobserve(e.target);
+      var to=+e.target.dataset.to,cur=0,step=Math.max(1,Math.round(to/45));
+      var iv=setInterval(function(){cur+=step;if(cur>=to){cur=to;clearInterval(iv);}
+        e.target.textContent=cur.toLocaleString('en-PK');},28);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.count').forEach(function(el){cio.observe(el);});
+
+  /* FAQ accordion */
+  document.querySelectorAll('.fitem').forEach(function(item){
+    var btn=item.querySelector('.fq'),body=item.querySelector('.fa');
+    btn.addEventListener('click',function(){
+      var open=item.classList.contains('open');
+      document.querySelectorAll('.fitem.open').forEach(function(o){
+        o.classList.remove('open');o.querySelector('.fa').style.maxHeight='0';
+      });
+      if(!open){item.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';}
+    });
+  });
+
+  /* Quote form (front-end only) */
+  var form=document.getElementById('quoteForm'),ok=document.getElementById('formOk');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var valid=true;
+    form.querySelectorAll('[required]').forEach(function(f){
+      var bad=!f.value.trim();
+      f.style.borderColor=bad?'#ff6b6b':'';
+      if(bad)valid=false;
+    });
+    if(!valid)return;
+    ok.classList.add('show');
+    form.querySelector('button[type=submit]').textContent='Quote Requested ✓';
+    ok.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
